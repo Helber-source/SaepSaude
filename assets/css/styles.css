@@ -1,0 +1,438 @@
+:root {
+    --white: #ffffff;
+    --black: #000000;
+    --gray: #333333;
+    --blue: #483dad;
+    --red: #ff0000;
+    --font-family: 'Inter', sans-serif;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--white);
+    color: var(--gray);
+    display: flex;
+    min-height: 100vh;
+}
+
+aside.profile {
+    width: 30%;
+    min-width: 320px;
+    background-color: var(--gray);
+    color: var(--white);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 24px;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.profile-header img {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    object-fit: cover;
+}
+
+.user-info {
+    text-align: center;
+    margin: 32px 0;
+}
+
+.user-info img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid var(--white);
+    margin-bottom: 16px;
+}
+
+.user-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 16px;
+}
+
+.user-stats div {
+    text-align: center;
+}
+
+.profile-actions button {
+    width: 100%;
+    padding: 12px;
+    background: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+    border-radius: 4px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.profile-actions button.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.profile-actions button.active {
+    background-color: var(--blue);
+    border-color: var(--blue);
+    color: var(--white);
+}
+
+.profile-footer {
+    margin-top: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 14px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 12px;
+}
+
+.social-icons img {
+    width: 20px;
+    height: 20px;
+}
+
+main.app {
+    flex: 1;
+    padding: 24px 40px;
+    background-color: var(--white);
+    display: flex;
+    flex-direction: column;
+}
+
+.app-header {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 24px;
+}
+
+.app-header button {
+    background-color: var(--gray);
+    color: var(--white);
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.filters {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.filters button {
+    background-color: var(--gray);
+    color: var(--white);
+    border: none;
+    padding: 8px 20px;
+    border-radius: 999px;
+    cursor: pointer;
+    text-transform: capitalize;
+}
+
+.filters button.active {
+    background-color: var(--blue);
+}
+
+.activity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.activity-card {
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.activity-header {
+    text-align: center;
+    font-weight: 700;
+    font-size: 18px;
+}
+
+.activity-user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.activity-user img {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.activity-details {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 12px;
+}
+
+.activity-social {
+    display: flex;
+    justify-content: flex-end;
+    gap: 24px;
+}
+
+.activity-social button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--gray);
+    font-weight: 600;
+}
+
+.activity-social img {
+    width: 20px;
+    height: 20px;
+}
+
+.pagination {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 24px 0;
+}
+
+.pagination button {
+    padding: 8px 12px;
+    border: 1px solid var(--gray);
+    background: transparent;
+    cursor: pointer;
+}
+
+.registration-form,
+.creation-form {
+    border: 1px solid #e6e6e6;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+}
+
+.registration-form h2,
+.creation-form h2 {
+    text-align: center;
+    margin-bottom: 16px;
+}
+
+.registration-form form,
+.creation-form form {
+    display: grid;
+    gap: 12px;
+}
+
+.registration-form label,
+.creation-form label {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-weight: 600;
+    color: var(--gray);
+}
+
+.registration-form input,
+.registration-form select,
+.creation-form input,
+.creation-form select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.registration-form input.error,
+.registration-form select.error,
+.creation-form input.error,
+.creation-form select.error,
+.modal input.error {
+    border-color: var(--red);
+}
+
+.registration-form .error-text,
+.creation-form .error-text,
+.modal .error-text {
+    color: var(--red);
+    font-size: 12px;
+}
+
+.registration-form button,
+.creation-form button {
+    padding: 12px;
+    background-color: var(--gray);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+}
+
+.modal {
+    background-color: var(--white);
+    width: 400px;
+    border-radius: 12px;
+    padding: 24px;
+    position: relative;
+}
+
+.modal h2 {
+    margin-bottom: 16px;
+    color: var(--gray);
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+}
+
+.modal form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.modal input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.modal-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.modal-actions button {
+    padding: 10px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+}
+
+.modal-actions .cancel {
+    background: transparent;
+    color: var(--gray);
+}
+
+.modal-actions .confirm {
+    background-color: var(--gray);
+    color: var(--white);
+}
+
+.hidden {
+    display: none !important;
+}
+
+.comments-section {
+    border-top: 1px solid #e6e6e6;
+    padding-top: 12px;
+    margin-top: 12px;
+}
+
+.comments-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    max-height: 200px;
+    overflow-y: auto;
+    margin-bottom: 12px;
+}
+
+.comment-item {
+    display: flex;
+    gap: 12px;
+}
+
+.comment-item img {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.comment-form {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.comment-form input {
+    flex: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.comment-form button {
+    background: var(--gray);
+    border: none;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.comment-form button img {
+    width: 18px;
+    height: 18px;
+}
+
+@media (max-width: 1024px) {
+    body {
+        flex-direction: column;
+    }
+
+    aside.profile {
+        width: 100%;
+        min-width: unset;
+    }
+}
+
