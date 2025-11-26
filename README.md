@@ -111,38 +111,6 @@ Criar uma plataforma social dedicada a atividades físicas onde usuários possam
 
 📊 Banco de Dados
 
-Diagrama de Entidades
-
-Plain Text
-
-
-┌─────────────┐
-│  usuarios   │
-├─────────────┤
-│ id (PK)     │
-│ nome        │
-│ nome_usuario│
-│ email       │
-│ senha       │
-│ imagem      │
-│ total_*     │
-└────┬────────┘
-     │
-     ├──────────────┬─────────────────┐
-     │              │                 │
-┌────▼────────┐ ┌──▼──────────┐ ┌───▼──────────┐
-│ atividades  │ │   likes     │ │ comentarios  │
-├─────────────┤ ├─────────────┤ ├──────────────┤
-│ id (PK)     │ │ id (PK)     │ │ id (PK)      │
-│ usuario_id  │ │ usuario_id  │ │ usuario_id   │
-│ tipo        │ │ atividade_id│ │ atividade_id │
-│ distancia   │ │             │ │ conteudo     │
-│ duracao     │ │             │ │ createdAt    │
-│ calorias    │ │             │ │              │
-│ createdAt   │ │             │ │              │
-└─────────────┘ └─────────────┘ └──────────────┘
-
-
 Tabelas
 
 Tabela
@@ -248,54 +216,6 @@ senha123
 usuario03
 senha123
 3
-
-
-
-
-
-📁 Estrutura do Projeto
-
-Plain Text
-
-
-saepsaude/
-│
-├── 📂 config/
-│   └── database.php              # Configuração de conexão MySQL
-│
-├── 📂 db/
-│   └── saepsaude.sql             # Script SQL (tabelas + dados iniciais )
-│
-├── 📂 src/
-│   ├── auth.php                  # Funções de autenticação
-│   └── db_functions.php          # Funções auxiliares do banco de dados
-│
-├── 📂 public/
-│   ├── index.html                # Página principal (SPA)
-│   ├── style.css                 # Estilos da aplicação
-│   ├── script.js                 # Lógica JavaScript
-│   │
-│   └── 📂 api/
-│       ├── check_login.php       # Verificar status de login
-│       ├── login.php             # API de autenticação
-│       ├── logout.php            # API de logout
-│       ├── get_activities.php    # Obter atividades (com paginação)
-│       ├── create_activity.php   # Criar nova atividade
-│       ├── toggle_like.php       # Curtir/descurtir atividade
-│       ├── get_comments.php      # Obter comentários
-│       └── add_comment.php       # Adicionar comentário
-│
-├── 📂 assets/
-│   ├── SAEPSaude.png             # Logo da empresa
-│   ├── usuario*.jpg              # Fotos de perfil
-│   └── *.svg                     # Ícones (coração, comentário, envio, redes sociais)
-│
-├── README.md                     # Documentação principal
-├── README_GITHUB.md              # Este arquivo
-└── ARQUIVOS_CRIADOS.txt          # Resumo de arquivos criados
-
-
-
 
 
 🔌 API Endpoints
